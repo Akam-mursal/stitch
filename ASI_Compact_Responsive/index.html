@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Accumulator Signal Intelligence | ASI
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+  <script defer="" src="bollinger-engine.js">
+  </script>
+  <script defer="" src="market-feed.js">
+  </script>
+  <script defer="" src="ai-analysis.js">
+  </script>
+  <script defer="" src="app.js">
+  </script>
+  <script defer="True" src="dashboard-ui.js">
+  </script>
+ </head>
+ <body>
+  <div class="app">
+   <aside class="sidebar">
+    <div class="brand">
+     <div class="mark">
+      ASI
+     </div>
+     <div>
+      <div class="brand-name">
+       Accumulator Signal Intelligence
+      </div>
+      <div class="brand-sub">
+       Research terminal
+      </div>
+     </div>
+    </div>
+    <div class="nav-label">
+     WORKSPACE
+    </div>
+    <button aria-controls="workspace-nav" aria-expanded="false" class="menu-toggle" id="menu-toggle" type="button">
+     ☰ Menu
+    </button>
+    <nav id="workspace-nav">
+     <a class="nav-item active" href="#dashboard">
+      <span>
+       ▦
+      </span>
+      Dashboard
+     </a>
+     <a class="nav-item" href="#market">
+      <span>
+       ⌁
+      </span>
+      Market chart
+     </a>
+     <a class="nav-item" href="#signals">
+      <span>
+       ◎
+      </span>
+      Signal conditions
+     </a>
+     <button class="nav-item" id="nav-history">
+      <span>
+       ◷
+      </span>
+      Trade history
+     </button>
+    </nav>
+    <div class="sidebar-bottom">
+     <div class="promo">
+      <strong>
+       Volatility 100 (1s)
+      </strong>
+      <p>
+       Strategy B · Public market feed
+      </p>
+      <span class="paper">
+       PAPER TRADING ONLY
+      </span>
+     </div>
+     <div class="user">
+      <div class="avatar">
+       S
+      </div>
+      <div>
+       <strong>
+        Research workspace
+       </strong>
+       <small>
+        Independent terminal
+       </small>
+      </div>
+     </div>
+    </div>
+   </aside>
+   <main id="dashboard">
+    <header class="topbar">
+     <div class="page-title">
+      <h1>
+       Dashboard
+      </h1>
+      <p>
+       Accumulator Volatility 100 (1s) · Strategy B
+      </p>
+     </div>
+     <div id="connection" role="status">
+      Connecting…
+     </div>
+     <button aria-pressed="false" class="secondary" id="theme-toggle" type="button">
+      Dark mode
+     </button>
+    </header>
+    <div class="market-heading">
+     <div>
+      <div class="eyebrow">
+       DERIVED INDICES / MARKET OVERVIEW
+      </div>
+      <h2>
+       Volatility 100 (1s) Index
+       <span class="symbol">
+        1HZ100V
+       </span>
+      </h2>
+     </div>
+     <span class="paper">
+      PAPER TRADING
+     </span>
+    </div>
+    <article class="control-card">
+     <div class="section-heading">
+      <h2>
+       Strategy controls
+      </h2>
+      <small>
+       Manage scanning, sound and records
+      </small>
+     </div>
+     <section class="toolbar" id="controls">
+      <button disabled="" id="start">
+       Start strategy
+      </button>
+      <button aria-pressed="false" class="secondary" id="alarm">
+       🔕 Alarm OFF
+      </button>
+      <button id="connect">
+       Reconnect
+      </button>
+      <button class="secondary" disabled="" id="disconnect">
+       Disconnect
+      </button>
+      <button aria-controls="history-dialog" aria-haspopup="dialog" class="secondary" id="show-history">
+       Trade History
+       <span id="history-count">
+        (0)
+       </span>
+      </button>
+      <button class="secondary" id="test-alarm">
+       Test alarm
+      </button>
+      <button class="secondary" id="export">
+       Export CSV
+      </button>
+      <button class="secondary" id="reset">
+       Clear records
+      </button>
+     </section>
+     <p id="alarm-status" role="status">
+      Alarm off — tap Alarm OFF to enable sound.
+     </p>
+     <p id="notice" role="status">
+      Connecting automatically. Paper trading only.
+     </p>
+    </article>
+    <section class="metrics">
+     <article>
+      <span aria-hidden="true" class="stat-icon">
+       ⌁
+      </span>
+      <small>
+       1HZ100V · STRATEGY PRICE
+      </small>
+      <strong id="price">
+       —
+      </strong>
+      <small id="time">
+       —
+      </small>
+     </article>
+     <article>
+      <span aria-hidden="true" class="stat-icon">
+       ◎
+      </span>
+      <small>
+       STRATEGY STATUS
+      </small>
+      <strong id="state">
+       PAUSED
+      </strong>
+      <small id="warmup">
+       0 / 201 ticks
+      </small>
+      <progress id="progress" max="201" value="0">
+      </progress>
+     </article>
+     <article>
+      <span aria-hidden="true" class="stat-icon">
+       ↗
+      </span>
+      <small>
+       WIN RATE · LIVE PAPER
+      </small>
+      <strong id="rate">
+       —
+      </strong>
+      <small id="total">
+       0 settled
+      </small>
+     </article>
+     <article>
+      <span aria-hidden="true" class="stat-icon">
+       ◷
+      </span>
+      <small>
+       OUTCOMES
+      </small>
+      <strong id="counts">
+       0 / 0
+      </strong>
+      <small id="cancel">
+       0 cancelled
+      </small>
+     </article>
+    </section>
+    <section class="columns overview">
+     <article class="card" id="market">
+      <div class="chart-heading">
+       <div>
+        <h2 id="view-name">
+         Volatility 100 (1s)
+        </h2>
+        <small>
+         <span id="view-status">
+          Strategy market · Deriv public feed
+         </span>
+        </small>
+       </div>
+       <div class="chart-actions">
+        <button aria-pressed="false" class="secondary" id="chart-mode">
+         Area / Line
+        </button>
+        <button class="secondary" id="chart-range">
+         100 ticks
+        </button>
+       </div>
+      </div>
+      <canvas aria-label="Recent market prices" id="chart">
+      </canvas>
+      <small id="chart-caption">
+       Last 100 ticks · price chart
+      </small>
+     </article>
+     <article class="card" id="signals">
+      <h2>
+       Signal conditions · 1HZ100V
+      </h2>
+      <div id="conditions">
+      </div>
+      <p class="muted">
+       BB100 is not a requirement. BB5 risk zone is retained from original logic but cannot overlap the minimum BB5 gate.
+      </p>
+     </article>
+    </section>
+    <article class="card" id="analysis">
+     <h2>
+      Signal intelligence · 1HZ100V
+     </h2>
+     <p class="muted">
+      Local statistical analysis · updates on every accepted strategy tick · not an external AI model or a prediction.
+     </p>
+     <div class="ai-grid" id="ai-summary">
+     </div>
+     <p id="ai-live" role="status">
+     </p>
+     <p id="ai-insight">
+     </p>
+     <div aria-label="Signal feature table" class="scroll" tabindex="0">
+      <table>
+       <thead>
+        <tr>
+         <th>
+          Signal feature (%)
+         </th>
+         <th>
+          WIN mean
+         </th>
+         <th>
+          LOSS mean
+         </th>
+         <th>
+          Current tick
+         </th>
+        </tr>
+       </thead>
+       <tbody id="ai-features">
+       </tbody>
+      </table>
+     </div>
+     <div class="toolbar">
+      <button class="secondary" id="ai-export">
+       Export analysis JSON
+      </button>
+     </div>
+    </article>
+    <footer>
+     Independent research simulator · Not an official Deriv product · No real-money orders · Moving Forward, Delivering Trust
+    </footer>
+   </main>
+  </div>
+  <dialog aria-labelledby="history-title" class="history-card" id="history-dialog">
+   <div class="history-heading">
+    <h2 id="history-title">
+     Trade History
+    </h2>
+    <button autofocus="" class="secondary" id="close-history">
+     Close ×
+    </button>
+   </div>
+   <p class="muted" id="storage">
+    Records stored in this browser. Export backups.
+   </p>
+   <div aria-label="Trade history table" class="scroll" tabindex="0">
+    <table>
+     <thead>
+      <tr>
+       <th>
+        Signal time
+       </th>
+       <th>
+        Entry
+       </th>
+       <th>
+        Lower
+       </th>
+       <th>
+        Upper
+       </th>
+       <th>
+        Exit
+       </th>
+       <th>
+        Outcome
+       </th>
+       <th>
+        Reason
+       </th>
+      </tr>
+     </thead>
+     <tbody id="history">
+     </tbody>
+    </table>
+   </div>
+  </dialog>
+ </body>
+</html>
